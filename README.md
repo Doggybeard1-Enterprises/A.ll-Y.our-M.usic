@@ -27,6 +27,14 @@ No API keys, tokens, or backend credentials are used or required. Music searches
 
 Platform links open the selected service, and a query is only shared when a listener follows a link.
 
+## Build an Android APK
+
+The GitHub Actions workflow at `.github/workflows/build-android-apk.yml` wraps the public website in a small Android WebView app. It requires an HTTPS home-page URL because this repository does not have a configured live website address.
+
+After the workflow is available on the repository's default branch, open **Actions → Build Android APK → Run workflow**, enter the site's HTTPS home URL (for example, `https://example.com/`), and start the run. When it succeeds, download `all-your-music-apk` from the run's **Artifacts** section. The artifact is a debug-signed APK for testing and sideloading, not a Play Store release.
+
+The native WebView wrapper is under `android/`. Its Gradle build requires `-PhomeUrl=https://your-site.example/`; the workflow passes this from the manual run input. The build rejects non-HTTPS URLs and URLs containing embedded credentials. The app enables JavaScript and browser storage for this web app, keeps same-host navigation inside the WebView, and sends external HTTPS links to the Android handler/browser.
+
 ## What’s here
 
 - Discover songs by how you want music to meet you: calm, understanding, energy, or release.
